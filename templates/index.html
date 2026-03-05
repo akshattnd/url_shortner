@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Shortener</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div class="bg-white shadow-xl rounded-lg p-8 w-full max-w-3xl">
+    <!-- Heading -->
+    <h1 class="text-3xl font-bold text-center text-blue-600 mb-8">
+      🔗 Modern URL Shortener
+    </h1>
+
+    <!-- Form -->
+    <form id="shortener-form" method="post" class="flex gap-4 mb-8">
+      <input type="url" id="url" name="url"
+        placeholder="Paste your long URL here..."
+        class="flex-1 px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+        required>
+      <button type="submit"
+        class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+        Generate
+      </button>
+    </form>
+
+    <!-- Table -->
+    {% if all_urls %}
+    <div class="overflow-x-auto">
+      <table class="w-full border border-collapse text-sm rounded-lg overflow-hidden">
+        <thead class="bg-blue-50">
+          <tr>
+            <th class="border px-4 py-2 text-left font-semibold text-gray-700">Original URL</th>
+            <th class="border px-4 py-2 text-left font-semibold text-gray-700">Short URL</th>
+            <th class="border px-4 py-2 text-left font-semibold text-gray-700">Visits</th>
+            <th class="border px-4 py-2 text-left font-semibold text-gray-700">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for url in all_urls %}
+          <tr class="hover:bg-gray-50">
+            <td class="border px-4 py-2">
+              <a href="{{ url[1] }}" target="_blank" class="text-blue-600 hover:underline">
+                {{ url[1] }}
+              </a>
+            </td>
+            <td class="border px-4 py-2">
+            <a href="http://localhost:{{ port }}/{{ url[2] }}" target="_blank" class="text-blue-600 hover:underline">
+                http://localhost:{{ port }}/{{ url[2] }}
+            </a>
+            </td>
+            <td class="border px-4 py-2 text-center">{{ url[3] }}</td>
+            <td class="border px-4 py-2 text-center">
+              <form action="/delete/{{ url[2] }}" method="post"
+                onsubmit="return confirm('Delete this shortened URL?')">
+                <button type="submit"
+                  class="text-red-600 hover:text-red-800 font-medium">
+                  Delete
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
